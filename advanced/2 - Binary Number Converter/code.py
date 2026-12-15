@@ -17,17 +17,33 @@ value = int("1011010010", 2)
 
 from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cpx.pixels.brightness = 0.2
+
+binary_number = ""
+pixel_count = 0
+
+cpx.pixels.fill((0,0,0))
+
+while pixel_count < 10:
+    if cpx.button_a:
+        binary_number += "0"
+        cpx.pixels[pixel_count] = (0,0,0)
+        pixel_count += 1
+
+        while cpx.button_a:
+            pass
+    elif cpx.button_b:
+        binary_number += "1"
+        cpx.pixels[pixel_count] = (255, 255, 255)
+        pixel_count += 1
+
+        while cpx.button_b:
+            pass
+
+decimal_value = int(binary_number,2)
+
+print("the binary number is the following,", binary_number)
+print("the decimal value is --->", decimal_value)
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
     pass

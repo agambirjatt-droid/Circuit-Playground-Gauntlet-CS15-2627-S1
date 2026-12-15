@@ -8,19 +8,48 @@ The Circuit Playground Express in continuously checking its accelerometer values
     - If the Circuit Playground is not in the deadzone, then it should also start a tone to indicate that it is not level
 """
 
+
+import time
 from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+# Setup code
+cpx.pixels.brightness = 0.2
+
+tone_playing = False
+
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    x,y,z = cpx.acceleration
+
+    cpx.pixels.fill((0,0,0))
+
+    if x > 1:
+        for i in range(5,10):
+            cpx.pixels[i] = (255,0,0)
+    elif x < -1:
+        for i in range(0,5):
+            cpx.pixels[i] = (255, 0, 0)
+
+    if y > 1:
+        for i in [0, 1, 2, 7, 8, 9]:
+            cpx.pixels[i] = (255, 0, 0)
+
+    elif y < -1:
+        for i in range(2, 8):
+            cpx.pixels[i] = (255, 0, 0)
+
+    if -1 <= x <= 1 and -1 <= y <= 1:
+        cpx.pixels.fill((0,255,0))
+
+        if tone_playing:
+            cpx.stop_tone()
+            tone_playing = False
+
+    else:
+
+        if not tone_playing:
+            cpx.start_tone(440)
+            tone_playing = True
+
+    time.sleep(0.05)
+
